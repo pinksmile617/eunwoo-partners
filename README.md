@@ -1,9 +1,12 @@
 # 은우파트너스 홈페이지
 
-- `index.html`: 홈페이지 전체 (회사소개, 5대 사업부, 공지·뉴스, 게시판·갤러리)
-- `img/`: 홈페이지 사진
+주소: https://eunwoopartners.co.kr
 
-`index.html`을 브라우저로 열면 볼 수 있습니다.
+- `index.html`: 첫 화면
+- `about.html`: 회사소개
+- `medical.html`, `arts.html`, `education.html`, `business.html`, `social.html`: 사업부
+- `news.html`: 공지사항 및 뉴스
+- `board.html`: 게시판 및 갤러리
+- `style.css`, `img/`: 디자인과 사진
 
-공지 글쓰기와 사진 올리기는 현재 Claude에서 만든 페이지에서만 동작합니다.
-다른 웹 서버에서 쓰려면 글과 사진을 저장할 서비스를 따로 연결해야 합니다.
+`main`에 올린 내용이 홈페이지에 그대로 나옵니다.
