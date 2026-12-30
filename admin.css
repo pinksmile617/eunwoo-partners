@@ -1,0 +1,14 @@
+main{max-width:900px;margin:auto;padding-inline:20px}
+main h1{font-size:clamp(26px,3.4vw,36px)}
+section>.editor{margin-top:20px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400!important}
+.editor .check input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--ink)}
+.note{font-size:15px;color:var(--soft)}
+.help summary{cursor:pointer;padding:12px 0;font-weight:500}.help a{color:var(--gold);text-decoration:underline}.help ol{padding-left:22px;list-style:decimal}.help li{margin:6px 0}
+#done{color:var(--ink);font-weight:500}
+.item{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item span{color:var(--gold);font-weight:500}.item small{display:block;font-size:14px;color:var(--soft)}
+.item button{min-height:44px;background:none;border:0;padding:0 6px;font:inherit;font-size:15px;color:var(--gold);cursor:pointer;text-decoration:underline}
+button[disabled]{opacity:.5;cursor:default}
+header a.btn{font-size:15px}
+@media(max-width:640px){.item{grid-template-columns:minmax(0,1fr)}header .btn{padding:0 12px;min-height:44px;font-size:14px}}

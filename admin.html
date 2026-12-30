@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>글·사진 올리기 | 은우파트너스 관리자</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data: https://raw.githubusercontent.com; connect-src https://api.github.com; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css">
+</head><body>
+<header class="band"><a class="logo" href="./" lang="en" aria-label="홈페이지 첫 화면">EUNWOO<small>PARTNERS</small></a>
+<div class="acts"><a class="btn line" href="./" target="_blank" rel="noopener">홈페이지 보기</a><button class="btn line" id="logout" type="button" hidden>로그아웃</button></div></header>
+<main class="band">
+<noscript>이 화면은 자바스크립트를 켜야 쓸 수 있습니다.</noscript>
+<p class="msg" id="gate" role="status"></p>
+
+<section id="login" hidden>
+<h1>관리자 로그인</h1>
+<form class="editor" id="login-form">
+<input class="sr" name="username" autocomplete="username" value="은우파트너스" tabindex="-1" aria-hidden="true" readonly>
+<label for="key">관리자 열쇠</label>
+<input id="key" name="password" type="password" autocomplete="current-password" required placeholder="github_pat_로 시작하는 글자">
+<label class="check"><input type="checkbox" id="keep"> 이 기기에서 로그인 유지 (혼자 쓰는 기기에서만 켜 주세요)</label>
+<p class="msg" id="login-msg" role="status"></p>
+<button class="btn" id="login-go">로그인</button>
+</form>
+<details class="help"><summary>열쇠가 없거나 기한이 지났어요</summary>
+<ol>
+<li><a id="make" target="_blank" rel="noopener">열쇠 만들기 화면</a>을 열고 GitHub에 로그인합니다.</li>
+<li><b>Repository access</b>에서 <b>Only select repositories</b>를 고르고 <b>eunwoo-partners</b> 하나만 선택합니다.</li>
+<li><b>Permissions</b>에 <b>Contents</b>가 <b>Read and write</b>로 되어 있는지 봅니다.</li>
+<li>맨 아래 <b>Generate token</b>을 누르고, 나온 글자를 복사해 위 칸에 붙여 넣습니다.</li>
+</ol>
+<p>열쇠는 비밀번호와 같습니다. 채팅이나 메일로 보내지 마세요. 새어 나갔다면 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">열쇠 목록</a>에서 바로 지우면 됩니다.</p>
+</details>
+</section>
+
+<section id="desk" hidden>
+<div class="bar"><h1>글·사진 올리기</h1><button class="btn" id="new" type="button">새 글 쓰기</button></div>
+<p class="msg" id="done" role="status"></p>
+<form class="editor" id="form" hidden>
+<h2 id="form-title">새 글 쓰기</h2>
+<label for="where">올릴 곳</label>
+<select id="where"><option value="news/공지">공지·뉴스: 공지</option><option value="news/뉴스">공지·뉴스: 뉴스</option><option value="board/">게시판·갤러리</option></select>
+<label for="title">제목</label><input id="title" maxlength="120" required autocomplete="off">
+<label for="date">날짜</label><input id="date" type="date" required>
+<label for="body">내용</label><textarea id="body" rows="8" maxlength="8000"></textarea>
+<div class="up"><label class="btn line" for="files">사진 선택</label><input class="sr" type="file" id="files" accept="image/*" multiple><span>글 하나에 10장까지. 큰 사진은 자동으로 줄입니다.</span></div>
+<div class="thumbs" id="thumbs"></div>
+<p class="note">올린 글과 사진은 누구나 볼 수 있고, 지운 뒤에도 GitHub의 이전 기록에는 남습니다. 환자나 관객의 얼굴이 나온 사진은 동의를 받은 것만 올려 주세요.</p>
+<p class="msg" id="msg" role="status"></p>
+<div class="acts"><button class="btn" id="save">올리기</button><button class="btn line" type="button" id="cancel">취소</button></div>
+</form>
+<div id="list"></div>
+</section>
+</main>
+<script type="module" src="admin.js"></script>
+</body></html>
